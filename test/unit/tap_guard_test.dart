@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sakina/core/utils/tap_guard.dart';
+import 'package:tasbeeh/core/utils/tap_guard.dart';
 
 void main() {
   final t0 = DateTime(2026, 1, 1);

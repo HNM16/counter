@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sakina/features/tasbih/domain/bead_loop.dart';
+import 'package:tasbeeh/features/tasbih/domain/bead_loop.dart';
 
 void main() {
   group('structure', () {

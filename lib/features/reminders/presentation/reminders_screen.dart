@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/providers/core_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/formatters.dart';
@@ -16,7 +17,9 @@ class RemindersScreen extends ConsumerWidget {
   static void _report(BuildContext context, ReminderSaveResult result) {
     switch (result) {
       case ReminderSaveResult.permissionDenied:
-        showToast(context, 'Notifications are off for Sakina. Enable them in your device settings.');
+        showToast(context, 'Notifications are off for Tasbeeh. Enable them in your device settings.');
+      case ReminderSaveResult.unsupported:
+        showToast(context, 'Reminders are available in the Android and iOS apps.');
       case ReminderSaveResult.scheduled:
         showToast(context, 'Reminder scheduled');
       case ReminderSaveResult.saved:
@@ -29,6 +32,22 @@ class RemindersScreen extends ConsumerWidget {
     final c = context.colors;
     final text = Theme.of(context).textTheme;
     final reminders = ref.watch(remindersProvider);
+    final supported = ref.watch(notificationServiceProvider).supportsScheduledReminders;
+
+    if (!supported) {
+      // Browsers cannot deliver a scheduled notification while the page is
+      // closed, so instead of a button that would never fire, explain why.
+      return Scaffold(
+        appBar: AppBar(title: const Text('Reminders')),
+        body: const EmptyState(
+          icon: Icons.notifications_off_outlined,
+          title: 'Reminders need the mobile app',
+          message:
+              'Scheduled reminders are delivered by your phone even when Tasbeeh is closed. A web browser cannot '
+              'do that, so reminders are available in the Android and iOS apps. Everything else works here.',
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Reminders')),

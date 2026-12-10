@@ -16,28 +16,29 @@ class AudioSoundService implements SoundService {
   AudioPool? _chimePool;
   Future<void>? _initializing;
 
-  static final _context = AudioContextConfig(
-    focus: AudioContextConfigFocus.mixWithOthers,
-    respectSilence: true,
-  ).build();
-
   @override
   Future<void> init() => _initializing ??= _load();
 
   Future<void> _load() async {
     try {
-      await AudioPlayer.global.setAudioContext(_context);
+      // Audio session configuration and the low-latency player only exist on
+      // Android and iOS. Browsers play through the standard HTML audio
+      // backend, and only start audio after a user gesture (the first count).
+      final context = kIsWeb
+          ? null
+          : AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers, respectSilence: true).build();
+      if (context != null) await AudioPlayer.global.setAudioContext(context);
       _clickPool = await AudioPool.create(
         source: AssetSource('sounds/bead_click.wav'),
         maxPlayers: 4,
         minPlayers: 2,
-        audioContext: _context,
-        playerMode: PlayerMode.lowLatency,
+        audioContext: context,
+        playerMode: kIsWeb ? PlayerMode.mediaPlayer : PlayerMode.lowLatency,
       );
       _chimePool = await AudioPool.create(
         source: AssetSource('sounds/round_chime.wav'),
         maxPlayers: 2,
-        audioContext: _context,
+        audioContext: context,
       );
     } catch (error, stack) {
       // Sound is a nicety; never let an audio backend failure break counting.

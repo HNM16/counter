@@ -12,7 +12,7 @@ final reminderRepositoryProvider = Provider<ReminderRepository>(
 );
 
 /// Result of trying to enable a reminder.
-enum ReminderSaveResult { scheduled, saved, permissionDenied }
+enum ReminderSaveResult { scheduled, saved, permissionDenied, unsupported }
 
 /// Keeps the reminder table and the OS notification schedule in sync.
 class RemindersController extends AsyncNotifier<List<Reminder>> {
@@ -23,6 +23,7 @@ class RemindersController extends AsyncNotifier<List<Reminder>> {
   Future<List<Reminder>> build() => ref.watch(reminderRepositoryProvider).all();
 
   Future<ReminderSaveResult> save(Reminder reminder) async {
+    if (!_notifications.supportsScheduledReminders) return ReminderSaveResult.unsupported;
     var r = reminder;
     var granted = true;
     if (r.enabled) granted = await _notifications.requestPermission();
@@ -53,6 +54,7 @@ class RemindersController extends AsyncNotifier<List<Reminder>> {
 
   /// Re-applies every schedule (used at startup, e.g. after a time zone change).
   Future<void> rescheduleAll() async {
+    if (!_notifications.supportsScheduledReminders) return;
     final items = await _repo.all();
     for (final r in items) {
       await _sync(r);

@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sakina/core/database/app_database.dart';
-import 'package:sakina/core/providers/core_providers.dart';
-import 'package:sakina/core/services/haptics_service.dart';
-import 'package:sakina/core/services/notification_service.dart';
-import 'package:sakina/core/services/sound_service.dart';
-import 'package:sakina/features/dhikr/data/sqlite_dhikr_repository.dart';
+import 'package:tasbeeh/core/database/app_database.dart';
+import 'package:tasbeeh/core/providers/core_providers.dart';
+import 'package:tasbeeh/core/services/haptics_service.dart';
+import 'package:tasbeeh/core/services/notification_service.dart';
+import 'package:tasbeeh/core/services/sound_service.dart';
+import 'package:tasbeeh/features/dhikr/data/sqlite_dhikr_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

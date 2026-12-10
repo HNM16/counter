@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sakina/core/database/app_database.dart';
-import 'package:sakina/core/services/haptics_service.dart';
-import 'package:sakina/core/services/notification_service.dart';
-import 'package:sakina/core/services/sound_service.dart';
-import 'package:sakina/features/dhikr/data/dhikr_seed.dart';
-import 'package:sakina/features/dhikr/presentation/dhikr_providers.dart';
-import 'package:sakina/features/goals/presentation/goal_providers.dart';
-import 'package:sakina/features/reminders/domain/reminder.dart';
-import 'package:sakina/features/reminders/presentation/reminder_providers.dart';
-import 'package:sakina/features/settings/presentation/settings_controller.dart';
-import 'package:sakina/features/statistics/presentation/stats_providers.dart';
-import 'package:sakina/features/tasbih/data/session_repository_provider.dart';
-import 'package:sakina/features/tasbih/presentation/tasbih_controller.dart';
+import 'package:tasbeeh/core/database/app_database.dart';
+import 'package:tasbeeh/core/services/haptics_service.dart';
+import 'package:tasbeeh/core/services/notification_service.dart';
+import 'package:tasbeeh/core/services/sound_service.dart';
+import 'package:tasbeeh/features/dhikr/data/dhikr_seed.dart';
+import 'package:tasbeeh/features/dhikr/presentation/dhikr_providers.dart';
+import 'package:tasbeeh/features/goals/presentation/goal_providers.dart';
+import 'package:tasbeeh/features/reminders/domain/reminder.dart';
+import 'package:tasbeeh/features/reminders/presentation/reminder_providers.dart';
+import 'package:tasbeeh/features/settings/presentation/settings_controller.dart';
+import 'package:tasbeeh/features/statistics/presentation/stats_providers.dart';
+import 'package:tasbeeh/features/tasbih/data/session_repository_provider.dart';
+import 'package:tasbeeh/features/tasbih/presentation/tasbih_controller.dart';
 
 import '../support/harness.dart';
 
@@ -261,6 +261,20 @@ void main() {
       expect(result, ReminderSaveResult.permissionDenied);
       expect((await c.read(remindersProvider.future)).single.enabled, isFalse);
       expect(notifications.scheduled, isEmpty);
+    });
+
+    test('platforms without scheduled notifications refuse reminders cleanly', () async {
+      final c = await createTestContainer(
+        database: db,
+        clock: clock,
+        notifications: const UnsupportedNotificationService(),
+      );
+      final result = await c
+          .read(remindersProvider.notifier)
+          .save(const Reminder(hour: 7, minute: 0, weekdays: Reminder.everyDay));
+      expect(result, ReminderSaveResult.unsupported);
+      expect(await c.read(remindersProvider.future), isEmpty);
+      await c.read(remindersProvider.notifier).rescheduleAll();
     });
 
     test('deleting a reminder cancels its notifications', () async {

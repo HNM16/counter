@@ -1,8 +1,8 @@
-# Sakina
+# Tasbeeh
 
-A calm, premium Dhikr and Tasbih counter for Android and iOS, built with Flutter.
+A calm, premium Dhikr and Tasbih counter for Android, iOS and the web (Chrome), built with Flutter.
 
-Sakina offers two complete counting experiences:
+Tasbeeh offers two complete counting experiences:
 
 - **Bead Tasbih**: a realistic, procedurally rendered prayer-bead loop. Beads glide one at a
   time through a gap, the way a real tasbih passes between the fingers. It includes an imam bead
@@ -90,7 +90,54 @@ flutter run
   `android/app/build.gradle.kts` before publishing.
 - **iOS**: the app delegate sets the notification center delegate. Notification permission is only
   requested when the user enables a reminder.
-- App icons (iOS and Android adaptive) are generated from the app's eight-pointed star emblem.
+- **Web**: see [Running on the web](#running-on-the-web).
+- App icons (iOS, Android adaptive and web) use the app's logo: a green eight-pointed star on deep
+  green.
+- Identifiers were kept from the project's original name (`app.sakina.sakina` application/bundle
+  id and the `sakina.db` database file) so existing installs keep their data.
+
+## Running on the web
+
+The app runs in Chrome with the same features and persistent storage:
+
+```bash
+flutter pub get
+```
+
+```bash
+flutter run -d chrome
+```
+
+Release build (all web resources bundled, no CDN needed at runtime):
+
+```bash
+flutter build web --release --no-web-resources-cdn
+```
+
+Then serve `build/web/` with any static file server, for example:
+
+```bash
+python3 -m http.server 8080 --directory build/web
+```
+
+How storage works on the web: SQLite is compiled to WebAssembly (`web/sqlite3.wasm`) and runs in a
+shared worker (`web/sqflite_sw.js`) via `sqflite_common_ffi_web`, persisting to IndexedDB. The
+schema, migrations and repositories are the same as on mobile. Both files are committed; after
+upgrading `sqflite_common_ffi_web` or `sqlite3`, regenerate them with:
+
+```bash
+dart run sqflite_common_ffi_web:setup --force
+```
+
+Web limitations:
+
+- **Reminders** need the mobile app: browsers cannot deliver a scheduled notification while the
+  page is closed. The Reminders screen explains this instead of offering a reminder that would
+  never fire.
+- **Vibration** only works on devices and browsers that support the Vibration API (for example
+  Chrome on Android); elsewhere it is silently skipped.
+- **Sound** starts after the first tap (browsers block audio until a user gesture).
+- Data is stored per browser profile. Clearing site data, or using a private window, starts fresh.
 
 ## Testing
 
@@ -123,7 +170,7 @@ Every main screen can be rendered to PNG, with bundled fonts and seeded sample d
 phone and a 360x640 small phone:
 
 ```bash
-SAKINA_SCREENSHOTS=1 flutter test test/screenshots
+TASBEEH_SCREENSHOTS=1 flutter test test/screenshots
 ```
 
 The images are written to `build/screenshots/`.
@@ -148,7 +195,7 @@ lib/
 
 ## Religious content
 
-Sakina does not issue religious rulings. Suggested repetition numbers are limited to well-known
+Tasbeeh does not issue religious rulings. Suggested repetition numbers are limited to well-known
 narrations in the major hadith collections and are shown together with their reference (for
 example, Sahih Muslim 597 for 33 repetitions of tasbih, tahmid and takbir after the obligatory
 prayers). Please consult a qualified scholar for guidance.

@@ -1,6 +1,6 @@
 // Renders every main screen to PNG for design review.
 //
-// Run with:  SAKINA_SCREENSHOTS=1 flutter test test/screenshots
+// Run with:  TASBEEH_SCREENSHOTS=1 flutter test test/screenshots
 // Output:    build/screenshots/*.png
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -9,17 +9,17 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sakina/app.dart';
-import 'package:sakina/core/router/app_router.dart';
-import 'package:sakina/core/router/routes.dart';
-import 'package:sakina/features/settings/domain/app_settings.dart';
-import 'package:sakina/features/settings/presentation/settings_controller.dart';
-import 'package:sakina/features/tasbih/presentation/tasbih_controller.dart';
+import 'package:tasbeeh/app.dart';
+import 'package:tasbeeh/core/router/app_router.dart';
+import 'package:tasbeeh/core/router/routes.dart';
+import 'package:tasbeeh/features/settings/domain/app_settings.dart';
+import 'package:tasbeeh/features/settings/presentation/settings_controller.dart';
+import 'package:tasbeeh/features/tasbih/presentation/tasbih_controller.dart';
 
 import '../support/harness.dart';
 import '../support/seed.dart';
 
-final _enabled = Platform.environment.containsKey('SAKINA_SCREENSHOTS');
+final _enabled = Platform.environment.containsKey('TASBEEH_SCREENSHOTS');
 final _boundary = GlobalKey();
 
 class _Device {
@@ -71,7 +71,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: RepaintBoundary(key: _boundary, child: const SakinaApp()),
+          child: RepaintBoundary(key: _boundary, child: const TasbeehApp()),
         ),
       );
       await _settle(tester);

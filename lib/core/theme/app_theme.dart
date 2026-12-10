@@ -6,11 +6,11 @@ import 'app_spacing.dart';
 import 'app_typography.dart';
 
 abstract final class AppTheme {
-  static ThemeData light(Color accent) => _build(SakinaColors.light(accent), Brightness.light);
+  static ThemeData light(Color accent) => _build(TasbeehColors.light(accent), Brightness.light);
 
-  static ThemeData dark(Color accent) => _build(SakinaColors.dark(accent), Brightness.dark);
+  static ThemeData dark(Color accent) => _build(TasbeehColors.dark(accent), Brightness.dark);
 
-  static ThemeData _build(SakinaColors c, Brightness brightness) {
+  static ThemeData _build(TasbeehColors c, Brightness brightness) {
     final text = AppTypography.textTheme(c.textPrimary, c.textSecondary);
     final scheme = ColorScheme(
       brightness: brightness,

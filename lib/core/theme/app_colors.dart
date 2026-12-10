@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Brand palette. These are the only raw colors the UI layer should reach for;
-/// everything else is derived through [SakinaColors].
+/// everything else is derived through [TasbeehColors].
 abstract final class AppPalette {
   static const ivory = Color(0xFFFAF9F6);
   static const emerald = Color(0xFF176B50);
@@ -22,6 +22,10 @@ abstract final class AppPalette {
   static const moonSoft = Color(0xFFA3ADA7);
   static const moonFaint = Color(0xFF6E7872);
 
+  /// Logo colours: a fresh green star on (or detailed with) deep green.
+  static const logoGreen = Color(0xFF2E9D68);
+  static const logoDeepGreen = forest;
+
   static const danger = Color(0xFFB3412F);
   static const dangerDark = Color(0xFFE07A66);
 
@@ -39,8 +43,8 @@ abstract final class AppPalette {
 
 /// Semantic color tokens exposed to widgets through the theme.
 @immutable
-class SakinaColors extends ThemeExtension<SakinaColors> {
-  const SakinaColors({
+class TasbeehColors extends ThemeExtension<TasbeehColors> {
+  const TasbeehColors({
     required this.background,
     required this.surface,
     required this.surfaceMuted,
@@ -70,7 +74,7 @@ class SakinaColors extends ThemeExtension<SakinaColors> {
   final Color danger;
   final bool isDark;
 
-  factory SakinaColors.light(Color accent) => SakinaColors(
+  factory TasbeehColors.light(Color accent) => TasbeehColors(
     background: AppPalette.ivory,
     surface: Colors.white,
     surfaceMuted: const Color(0xFFF3EEE5),
@@ -86,9 +90,9 @@ class SakinaColors extends ThemeExtension<SakinaColors> {
     isDark: false,
   );
 
-  factory SakinaColors.dark(Color accent) {
+  factory TasbeehColors.dark(Color accent) {
     final adjusted = ColorTools.ensureMinLightness(accent, 0.42);
-    return SakinaColors(
+    return TasbeehColors(
       background: AppPalette.night,
       surface: AppPalette.nightSurface,
       surfaceMuted: AppPalette.nightRaised,
@@ -106,7 +110,7 @@ class SakinaColors extends ThemeExtension<SakinaColors> {
   }
 
   @override
-  SakinaColors copyWith({Color? accent}) => SakinaColors(
+  TasbeehColors copyWith({Color? accent}) => TasbeehColors(
     background: background,
     surface: surface,
     surfaceMuted: surfaceMuted,
@@ -123,10 +127,10 @@ class SakinaColors extends ThemeExtension<SakinaColors> {
   );
 
   @override
-  SakinaColors lerp(SakinaColors? other, double t) {
+  TasbeehColors lerp(TasbeehColors? other, double t) {
     if (other == null) return this;
     Color l(Color a, Color b) => Color.lerp(a, b, t)!;
-    return SakinaColors(
+    return TasbeehColors(
       background: l(background, other.background),
       surface: l(surface, other.surface),
       surfaceMuted: l(surfaceMuted, other.surfaceMuted),
@@ -169,6 +173,6 @@ abstract final class ColorTools {
   }
 }
 
-extension SakinaThemeContext on BuildContext {
-  SakinaColors get colors => Theme.of(this).extension<SakinaColors>()!;
+extension TasbeehThemeContext on BuildContext {
+  TasbeehColors get colors => Theme.of(this).extension<TasbeehColors>()!;
 }

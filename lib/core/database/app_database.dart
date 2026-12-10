@@ -15,6 +15,7 @@ class AppDatabase {
 
   final Database db;
 
+  /// Kept from the app's original name so existing installs keep their data.
   static const fileName = 'sakina.db';
   static const schemaVersion = 1;
 

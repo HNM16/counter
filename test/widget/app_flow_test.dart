@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sakina/app.dart';
-import 'package:sakina/core/router/app_router.dart';
-import 'package:sakina/core/router/routes.dart';
-import 'package:sakina/features/dhikr/presentation/widgets/dhikr_tile.dart';
-import 'package:sakina/features/settings/domain/app_settings.dart';
-import 'package:sakina/features/settings/presentation/settings_controller.dart';
-import 'package:sakina/features/tasbih/presentation/tasbih_controller.dart';
-import 'package:sakina/features/tasbih/widgets/beads/bead_tasbih_view.dart';
-import 'package:sakina/features/tasbih/widgets/digital/digital_counter_view.dart';
+import 'package:tasbeeh/app.dart';
+import 'package:tasbeeh/core/router/app_router.dart';
+import 'package:tasbeeh/core/router/routes.dart';
+import 'package:tasbeeh/features/dhikr/presentation/widgets/dhikr_tile.dart';
+import 'package:tasbeeh/features/settings/domain/app_settings.dart';
+import 'package:tasbeeh/features/settings/presentation/settings_controller.dart';
+import 'package:tasbeeh/features/tasbih/presentation/tasbih_controller.dart';
+import 'package:tasbeeh/features/tasbih/widgets/beads/bead_tasbih_view.dart';
+import 'package:tasbeeh/features/tasbih/widgets/digital/digital_counter_view.dart';
 
 import '../support/harness.dart';
 
@@ -24,7 +24,7 @@ void main() {
     final db = (await tester.runAsync(() => openTestDatabase()))!;
     final container = (await tester.runAsync(() => createTestContainer(database: db, clock: clock)))!;
     addTearDown(() => tester.runAsync(db.close));
-    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const SakinaApp()));
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const TasbeehApp()));
     await _settle(tester);
     return container;
   }

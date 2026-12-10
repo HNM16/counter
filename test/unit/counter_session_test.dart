@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sakina/features/tasbih/domain/counter_session.dart';
+import 'package:tasbeeh/features/tasbih/domain/counter_session.dart';
 
 void main() {
   final t0 = DateTime(2026, 3, 1, 8);

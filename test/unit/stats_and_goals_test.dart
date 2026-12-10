@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sakina/core/utils/date_utils.dart';
-import 'package:sakina/core/utils/formatters.dart';
-import 'package:sakina/features/goals/domain/goal.dart';
-import 'package:sakina/features/reminders/domain/reminder.dart';
-import 'package:sakina/features/statistics/domain/stats_models.dart';
+import 'package:tasbeeh/core/utils/date_utils.dart';
+import 'package:tasbeeh/core/utils/formatters.dart';
+import 'package:tasbeeh/features/goals/domain/goal.dart';
+import 'package:tasbeeh/features/reminders/domain/reminder.dart';
+import 'package:tasbeeh/features/statistics/domain/stats_models.dart';
 
 void main() {
   final today = DateTime(2026, 5, 20);

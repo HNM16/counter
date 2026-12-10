@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/database/app_database.dart';
+import 'core/database/database_platform.dart';
 import 'core/providers/core_providers.dart';
 import 'core/router/app_router.dart';
 import 'core/router/routes.dart';
@@ -22,23 +23,23 @@ import 'features/tasbih/presentation/tasbih_controller.dart';
 Future<ProviderContainer> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  LicenseRegistry.addLicense(() async* {
-    for (final (family, file) in const [
-      ('Amiri', 'OFL-Amiri.txt'),
-      ('Manrope', 'OFL-Manrope.txt'),
-      ('Cormorant Garamond', 'OFL-CormorantGaramond.txt'),
-    ]) {
-      yield LicenseEntryWithLineBreaks([family], await rootBundle.loadString('assets/licenses/$file'));
-    }
-  });
+  if (!_licensesRegistered) {
+    _licensesRegistered = true;
+    LicenseRegistry.addLicense(_fontLicenses);
+  }
 
-  final results = await Future.wait([SharedPreferences.getInstance(), AppDatabase.open()]);
+  // The database factory must be chosen before the database is opened: the
+  // native plugin on Android/iOS, SQLite WebAssembly + IndexedDB on the web.
+  final factory = resolvePlatformDatabaseFactory();
+  final results = await Future.wait([SharedPreferences.getInstance(), AppDatabase.open(factory: factory)]);
   final prefs = results[0] as SharedPreferences;
   final database = results[1] as AppDatabase;
   await SqliteDhikrRepository(database).ensureSeeded();
 
   final sound = AudioSoundService();
-  final notifications = LocalNotificationService();
+  final notifications = _supportsLocalNotifications
+      ? LocalNotificationService()
+      : const UnsupportedNotificationService();
 
   final container = ProviderContainer(
     overrides: [
@@ -55,7 +56,24 @@ Future<ProviderContainer> bootstrap() async {
   return container;
 }
 
+bool _licensesRegistered = false;
+
+Stream<LicenseEntry> _fontLicenses() async* {
+  for (final (family, file) in const [
+    ('Amiri', 'OFL-Amiri.txt'),
+    ('Manrope', 'OFL-Manrope.txt'),
+    ('Cormorant Garamond', 'OFL-CormorantGaramond.txt'),
+  ]) {
+    yield LicenseEntryWithLineBreaks([family], await rootBundle.loadString('assets/licenses/$file'));
+  }
+}
+
+/// Scheduled local notifications are available on Android and iOS only.
+bool get _supportsLocalNotifications =>
+    !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
 Future<void> _initNotifications(ProviderContainer container, NotificationService notifications) async {
+  if (!notifications.supportsScheduledReminders) return;
   try {
     await notifications.init();
     await container.read(remindersProvider.notifier).rescheduleAll();

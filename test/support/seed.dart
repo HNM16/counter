@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:sakina/core/database/app_database.dart';
-import 'package:sakina/features/dhikr/data/dhikr_seed.dart';
-import 'package:sakina/features/goals/data/sqlite_goal_repository.dart';
-import 'package:sakina/features/goals/domain/goal.dart';
-import 'package:sakina/features/tasbih/data/sqlite_session_repository.dart';
-import 'package:sakina/features/tasbih/domain/counter_session.dart';
+import 'package:tasbeeh/core/database/app_database.dart';
+import 'package:tasbeeh/features/dhikr/data/dhikr_seed.dart';
+import 'package:tasbeeh/features/goals/data/sqlite_goal_repository.dart';
+import 'package:tasbeeh/features/goals/domain/goal.dart';
+import 'package:tasbeeh/features/tasbih/data/sqlite_session_repository.dart';
+import 'package:tasbeeh/features/tasbih/domain/counter_session.dart';
 
 /// Fills the database with a few weeks of plausible activity.
 Future<void> seedSampleHistory(AppDatabase db, DateTime now, {int days = 40}) async {

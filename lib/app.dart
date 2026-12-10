@@ -6,14 +6,14 @@ import 'core/theme/app_theme.dart';
 import 'features/settings/presentation/settings_controller.dart';
 import 'features/tasbih/presentation/tasbih_controller.dart';
 
-class SakinaApp extends ConsumerStatefulWidget {
-  const SakinaApp({super.key});
+class TasbeehApp extends ConsumerStatefulWidget {
+  const TasbeehApp({super.key});
 
   @override
-  ConsumerState<SakinaApp> createState() => _SakinaAppState();
+  ConsumerState<TasbeehApp> createState() => _TasbeehAppState();
 }
 
-class _SakinaAppState extends ConsumerState<SakinaApp> with WidgetsBindingObserver {
+class _TasbeehAppState extends ConsumerState<TasbeehApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -40,7 +40,7 @@ class _SakinaAppState extends ConsumerState<SakinaApp> with WidgetsBindingObserv
     final settings = ref.watch(settingsProvider);
     final router = ref.watch(routerProvider);
     return MaterialApp.router(
-      title: 'Sakina',
+      title: 'Tasbeeh',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(settings.accent),
       darkTheme: AppTheme.dark(settings.accent),

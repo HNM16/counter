@@ -97,20 +97,19 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final text = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.gutter, Space.lg, Space.gutter, Space.lg),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          AppEmblem(size: 34, color: c.accent, accent: c.gold),
+          AppEmblem(size: 34),
           const SizedBox(width: Space.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Sakina', style: text.headlineMedium!.copyWith(height: 1.0)),
+                Text('Tasbeeh', style: text.headlineMedium!.copyWith(height: 1.0)),
                 const SizedBox(height: 4),
                 Text('$_partOfDay  ·  ${Formatters.longDate(now)}', style: text.bodySmall),
               ],

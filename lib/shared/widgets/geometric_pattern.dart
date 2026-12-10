@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_colors.dart';
+
 /// Eight-pointed star (two overlapping squares), the classic motif of
 /// Islamic geometric art.
 abstract final class StarGeometry {
@@ -67,9 +69,15 @@ class GeometricPatternPainter extends CustomPainter {
       oldDelegate.color != color || oldDelegate.tile != tile || oldDelegate.strokeWidth != strokeWidth;
 }
 
-/// The app emblem: an eight-pointed star framing a small circle.
+/// The Tasbeeh logo: a green eight-pointed star with deep-green detailing.
+/// Uses the fixed brand colours so it matches the launcher and web icons.
 class AppEmblem extends StatelessWidget {
-  const AppEmblem({super.key, this.size = 36, required this.color, required this.accent});
+  const AppEmblem({
+    super.key,
+    this.size = 36,
+    this.color = AppPalette.logoGreen,
+    this.accent = AppPalette.logoDeepGreen,
+  });
 
   final double size;
   final Color color;
@@ -103,6 +111,7 @@ class _EmblemPainter extends CustomPainter {
         ..color = accent,
     );
     canvas.drawCircle(c, r * 0.2, Paint()..color = accent);
+    canvas.drawCircle(c, r * 0.11, Paint()..color = Color.lerp(color, Colors.white, 0.45)!);
   }
 
   @override

@@ -31,6 +31,10 @@ class WeeklyNotice {
 }
 
 abstract interface class NotificationService {
+  /// Whether this platform can deliver scheduled reminders. False on the web:
+  /// browsers cannot fire a scheduled notification while the page is closed.
+  bool get supportsScheduledReminders;
+
   Future<void> init();
 
   /// Asks the OS for permission. Returns whether notifications may be shown.
@@ -56,6 +60,9 @@ class LocalNotificationService implements NotificationService {
 
   static const _channelId = 'dhikr_reminders';
   static const _channelName = 'Dhikr reminders';
+
+  @override
+  bool get supportsScheduledReminders => true;
 
   @override
   Stream<String> get taps => _taps.stream;
@@ -161,6 +168,9 @@ class DisabledNotificationService implements NotificationService {
   final scheduled = <int, WeeklyNotice>{};
 
   @override
+  bool get supportsScheduledReminders => true;
+
+  @override
   Future<void> init() async {}
 
   @override
@@ -171,6 +181,34 @@ class DisabledNotificationService implements NotificationService {
 
   @override
   Future<void> cancel(int id) async => scheduled.remove(id);
+
+  @override
+  Stream<String> get taps => const Stream.empty();
+
+  @override
+  Future<String?> launchPayload() async => null;
+}
+
+/// Used where scheduled local notifications do not exist (the web). Every call
+/// is a safe no-op and [supportsScheduledReminders] is false, so the UI can
+/// explain the limitation instead of offering a reminder that never fires.
+class UnsupportedNotificationService implements NotificationService {
+  const UnsupportedNotificationService();
+
+  @override
+  bool get supportsScheduledReminders => false;
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  Future<bool> requestPermission() async => false;
+
+  @override
+  Future<void> scheduleWeekly(WeeklyNotice notice) async {}
+
+  @override
+  Future<void> cancel(int id) async {}
 
   @override
   Stream<String> get taps => const Stream.empty();

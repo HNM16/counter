@@ -1,6 +1,6 @@
 # Architecture
 
-Sakina uses a feature-first clean architecture. Each feature owns its `domain` (pure Dart models
+Tasbeeh uses a feature-first clean architecture. Each feature owns its `domain` (pure Dart models
 and rules, plus repository interfaces), `data` (SQLite or SharedPreferences implementations), and
 `presentation` (Riverpod notifiers and widgets). Cross-cutting infrastructure lives in `core`;
 reusable UI lives in `shared`.
@@ -25,7 +25,7 @@ lib/
 | --- | --- | --- |
 | State | Riverpod 3 (`Notifier`, `AsyncNotifier`, `FutureProvider`) | Compile-safe dependency graph, easy overrides for tests, no code generation |
 | Navigation | GoRouter `StatefulShellRoute.indexedStack` | Each tab keeps its state; detail screens are pushed over the shell |
-| Storage | sqflite for records, SharedPreferences for settings | Relational queries for statistics; simple keys for preferences |
+| Storage | sqflite for records (native on Android/iOS; WebAssembly + IndexedDB via `sqflite_common_ffi_web` on the web), SharedPreferences for settings | Relational queries for statistics; simple keys for preferences; one schema on every platform |
 | Animation | Implicit animations, `AnimationController`, flutter_animate | Physics-like bead motion is driven directly; entrances use flutter_animate |
 | Rendering | `CustomPainter` | Beads, tassel, LCD digits, charts, heatmap, patterns and icons are all vector-drawn |
 
@@ -60,6 +60,22 @@ tap or drag ─► TasbihController.increment()
 | `reminders` | Time plus a weekday bitmask; each weekday maps to its own notification id |
 
 Statistics are computed with SQL aggregates (`SUM`, `GROUP BY day`), plus pure Dart for streaks.
+
+## Platforms
+
+`core/database/database_platform.dart` picks the SQLite implementation before the database is
+opened: the native sqflite plugin on Android and iOS, and on the web the WebAssembly build of SQLite
+running in a shared worker and persisting to IndexedDB. The schema, migrations and repositories are
+shared unchanged.
+
+Platform services degrade explicitly rather than failing:
+
+- `NotificationService.supportsScheduledReminders` is false on the web
+  (`UnsupportedNotificationService`). The Reminders screen explains why instead of offering a
+  reminder that would never fire.
+- The sound service skips mobile-only audio-session settings on the web.
+- If storage cannot be opened at launch, `StartupErrorApp` explains the problem and offers a retry
+  instead of a blank page.
 
 ## Read-model refresh
 
@@ -114,7 +130,7 @@ review.
 
 ## Design system
 
-- **Palette tokens** (`SakinaColors`): ivory `#FAF9F6`, emerald `#176B50`, forest `#103D32`,
+- **Palette tokens** (`TasbeehColors`): ivory `#FAF9F6`, emerald `#176B50`, forest `#103D32`,
   champagne `#C9AE76`, beige `#EDE5D8`, night `#101512`. The user-selected accent flows through
   the theme; in dark mode it is lightened to keep contrast.
 - **Typography**: Manrope for the interface, Cormorant Garamond (lining figures) for headings and
